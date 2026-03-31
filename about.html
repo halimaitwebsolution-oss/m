@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Departments - Moinuddin Adarsha Mahila College</title>
+<style>
+  :root {
+    --primary-dark: #315f86;
+    --primary: #4682b4;
+    --primary-light: #87ceeb;
+    --primary-lighter: #e0f7fa;
+    --white: #ffffff;
+    --text: #222222;
+    --text-muted: #555555;
+    --border: #b0e0e6;
+  }
+  
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Times New Roman', Times, serif;
+    background: #f4f9f9;
+    color: var(--text);
+  }
+
+  /* TOP BAR, HEADER & NAV (Same as index.html) */
+  .topbar { background: var(--primary-dark); color: var(--white); font-size: 14px; padding: 8px 0; }
+  .topbar .inner { max-width: 1200px; margin: 0 auto; padding: 0 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+  .topbar a { color: var(--white); text-decoration: none; margin: 0 10px; }
+  .topbar a:hover { color: var(--primary-lighter); }
+  .topbar .links { display: flex; gap: 6px; flex-wrap: wrap; }
+  .topbar .links a { background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.2); padding: 3px 12px; border-radius: 4px; font-size: 13px; }
+  .topbar .links a:hover { background: var(--white); color: var(--primary-dark); }
+
+  header { background: var(--white); padding: 30px 0; border-bottom: 2px solid var(--primary-light); }
+  .header-inner { max-width: 1200px; margin: 0 auto; padding: 0 20px; display: flex; align-items: center; gap: 24px; }
+  .logo-circle { width: 90px; height: 90px; border-radius: 50%; background: var(--primary-lighter); display: flex; align-items: center; justify-content: center; border: 3px solid var(--primary); flex-shrink: 0; color: var(--primary-dark); font-size: 24px; font-weight: bold; }
+  .college-title h1 { font-size: 32px; font-weight: bold; color: var(--primary-dark); margin-bottom: 5px; }
+  .college-title .address { font-size: 15px; color: var(--text-muted); }
+  .college-title .estd { display: inline-block; background: var(--primary-light); color: var(--white); font-size: 13px; font-weight: bold; padding: 4px 12px; border-radius: 20px; margin-top: 10px; }
+
+  nav { background: var(--primary); position: sticky; top: 0; z-index: 100; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+  .nav-inner { max-width: 1200px; margin: 0 auto; padding: 0 20px; display: flex; align-items: center; }
+  .nav-links { display: flex; align-items: center; }
+  .nav-inner a { color: var(--white); text-decoration: none; padding: 16px 20px; font-size: 16px; display: inline-block; position: relative; transition: background 0.2s; }
+  .nav-inner a:hover, .nav-inner a.active { background: var(--primary-dark); }
+  .dropdown { position: relative; }
+  .dropdown-menu { display: none; position: absolute; top: 100%; left: 0; background: var(--white); min-width: 200px; border-top: 3px solid var(--primary-dark); z-index: 999; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+  .dropdown:hover .dropdown-menu { display: block; }
+  .dropdown-menu a { display: block; padding: 12px 18px; border-bottom: 1px solid var(--primary-lighter); font-size: 15px; color: var(--text); }
+  .dropdown-menu a:hover { background: var(--primary-lighter); color: var(--primary-dark); padding-left: 24px; }
+  .hamburger { display: none; background: none; border: none; color: white; font-size: 28px; cursor: pointer; padding: 12px; margin-left: auto; }
+
+  /* PAGE HEADER BANNER */
+  .page-banner {
+    background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+    color: var(--white);
+    padding: 60px 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .page-banner::after {
+    content: ''; position: absolute; top: -50px; right: -50px; width: 200px; height: 200px; background: rgba(255,255,255,0.05); border-radius: 50%;
+  }
+  .page-banner h2 { font-size: 36px; font-weight: bold; margin-bottom: 15px; position: relative; z-index: 2; }
+  .page-banner p { font-size: 18px; color: var(--primary-lighter); position: relative; z-index: 2; }
+  .breadcrumb { margin-top: 15px; font-size: 14px; position: relative; z-index: 2; }
+  .breadcrumb a { color: var(--primary-light); text-decoration: none; }
+  .breadcrumb a:hover { text-decoration: underline; color: var(--white); }
+
+  /* DEPARTMENTS MAIN CONTENT */
+  .container { max-width: 1200px; margin: 50px auto; padding: 0 20px; }
+  
+  .intro-text {
+    text-align: center; max-width: 800px; margin: 0 auto 50px; font-size: 17px; line-height: 1.6; color: var(--text-muted);
+  }
+
+  .faculty-section { margin-bottom: 60px; }
+  .faculty-title {
+    font-size: 24px; font-weight: bold; color: var(--primary-dark);
+    border-bottom: 2px solid var(--primary-light);
+    padding-bottom: 10px; margin-bottom: 30px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .faculty-title::before {
+    content: ''; display: inline-block; width: 6px; height: 24px; background: var(--primary); border-radius: 3px;
+  }
+
+  .dept-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 30px;
+  }
+
+  .dept-card {
+    background: var(--white); border-radius: 8px; overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+    border: 1px solid var(--border); transition: all 0.3s ease;
+  }
+  .dept-card:hover {
+    transform: translateY(-8px); box-shadow: 0 12px 25px rgba(70,130,180,0.15); border-color: var(--primary-light);
+  }
+  
+  .dept-header {
+    background: var(--primary-lighter); padding: 25px 20px; text-align: center; border-bottom: 3px solid var(--primary);
+  }
+  .dept-icon {
+    width: 60px; height: 60px; background: var(--white); border-radius: 50%;
+    margin: 0 auto 15px; display: flex; align-items: center; justify-content: center;
+    border: 2px solid var(--primary-light); color: var(--primary-dark); font-size: 24px; font-weight: bold;
+  }
+  .dept-header h3 { font-size: 20px; color: var(--primary-dark); }
+  
+  .dept-body { padding: 25px 20px; }
+  .dept-info { list-style: none; margin-bottom: 20px; }
+  .dept-info li {
+    font-size: 15px; color: var(--text-muted); margin-bottom: 10px; padding-left: 20px; position: relative;
+  }
+  .dept-info li::before {
+    content: '▪'; color: var(--primary); position: absolute; left: 0; font-size: 18px; top: -2px;
+  }
+  .dept-info strong { color: var(--text); }
+  
+  .btn-view {
+    display: block; text-align: center; background: transparent; color: var(--primary);
+    border: 2px solid var(--primary); padding: 10px; border-radius: 4px;
+    font-size: 15px; font-weight: bold; text-decoration: none; transition: all 0.3s;
+  }
+  .btn-view:hover { background: var(--primary); color: var(--white); }
+
+  /* FOOTER (Same as index.html) */
+  footer { background: var(--primary-dark); color: var(--primary-lighter); padding-top: 60px; margin-top: 40px; }
+  .footer-grid { max-width: 1200px; margin: 0 auto; padding: 0 20px 40px; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; }
+  .footer-col h4 { color: var(--white); font-size: 20px; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.2); }
+  .footer-col p { font-size: 15px; line-height: 1.8; margin-bottom: 15px; }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 10px; }
+  .footer-col ul li a { color: var(--primary-lighter); text-decoration: none; font-size: 15px; transition: color 0.2s; }
+  .footer-col ul li a:hover { color: var(--white); text-decoration: underline; }
+  .footer-bottom { background: #254b6b; text-align: center; padding: 20px; font-size: 14px; color: var(--primary-lighter); }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .page-banner h2 { font-size: 28px; }
+  }
+  @media (max-width: 600px) {
+    .cards-grid { grid-template-columns: 1fr; }
+    .dept-list { grid-template-columns: 1fr; }
+    .stats-row { grid-template-columns: repeat(2, 1fr); }
+    .footer-grid { grid-template-columns: 1fr; }
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    .hero { height: 360px; }
+    .slide-content h2 { font-size: 24px; }
+    .slide-content p { font-size: 16px; }
+    .hamburger { display: block; }
+    .nav-links { display: none; flex-direction: column; width: 100%; }
+    .nav-links.open { display: flex; }
+    .nav-inner { flex-wrap: wrap; padding: 0; }
+    .nav-inner > a, .dropdown > a { padding: 15px 20px; width: 100%; border-bottom: 1px solid var(--primary-dark); }
+    .dropdown-menu { 
+      position: static; 
+      box-shadow: none; 
+      border-top: none; 
+      background: var(--primary-dark); 
+    }
+    .dropdown-menu a { color: var(--white); border-bottom: 1px solid rgba(255,255,255,0.1); padding-left: 30px; }
+    .dropdown-menu a:hover { background: rgba(255,255,255,0.1); color: var(--white); padding-left: 35px; }
+    .topbar { text-align: center; }
+    .topbar .inner { justify-content: center; }
+    .topbar .links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="inner">
+    <div>Phone: +880-1700-000000 | Email: info@mamc.edu.bd</div>
+    <div class="links">
+      <a href="#">Notice Board</a>
+      <a href="#">Admission Info</a>
+      <a href="#">Results</a>
+      <a href="hsc_result_system.html">Admin Login</a>
+      <a href="gallery.html">Contact</a>
+    </div>
+  </div>
+</div>
+
+<header>
+  <div class="header-inner">
+    <div class="logo-circle"><img src="logo.jpeg" style="circle:50%; height:100px; weight:auto;"></div>
+    <div class="college-title">
+      <h1 style="color:#00008B;">Moinuddin Adarsha Mahila College</h1>
+      <div class="address" style="color:#000;">Shamimabad, Bagbari, Sylhet</div>
+      <span class="estd" style="color:#00008B;">Established in 1980 | EIIN:130451</span>
+    </div>
+  </div>
+</header>
+
+<nav>
+  <div class="nav-inner">
+    <div class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <div class="dropdown">
+        <a href="#" class="active">Academic</a>
+        <div class="dropdown-menu">
+          <a href="about.html">Departments</a>
+          <a href="#">Academic Calendar</a>
+          <a href="#">Syllabus</a>
+          <a href="#">Library</a>
+          <a href="#">Exam Controller</a>
+        </div>
+      </div>
+      <div class="dropdown">
+        <a href="#">Administration</a>
+        <div class="dropdown-menu">
+          <a href="governing-body.html">Governing Body</a>
+          <a href="governing-body.html">Principal's Office</a>
+          <a href="governing-body.html">Vice Principal's Office</a>
+          <a href="#">Registrar Office</a>
+        </div>
+      </div>
+      <div class="dropdown">
+        <a href="admission.html">Admission</a>
+        <div class="dropdown-menu">
+          <a href="admission.html">Admission Rules</a>
+          <a href="#">Tuition Fees</a>
+          <a href="#">Scholarship Info</a>
+          <a href="#">Online Apply</a>
+        </div>
+      </div>
+      <div class="dropdown">
+        <a href="#">Facilities</a>
+        <div class="dropdown-menu">
+          <a href="#">Computer Lab</a>
+          <a href="#">Science Lab</a>
+          <a href="#">Library</a>
+          <a href="#">Hostel</a>
+          <a href="#">Mosque</a>
+        </div>
+      </div>
+      <a href="gallery.html">Gallery</a>
+      <a href="notice.html">Notice</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <button class="hamburger" onclick="document.getElementById('navLinks').classList.toggle('open')">☰</button>
+  </div>
+</nav>
+
+<div class="page-banner">
+  <h2>Academic Departments</h2>
+  <p>Explore our wide range of academic programs and expert faculties</p>
+  <div class="breadcrumb">
+    <a href="index.html">Home</a> &raquo; Academic &raquo; Departments
+  </div>
+</div>
+
+<div class="container">
+  
+  <p class="intro-text">
+    Moinuddin Adarsha Mahila College offers a diverse array of undergraduate (Honors) and general degree programs. Our departments are equipped with highly qualified faculty members, modern laboratories, and comprehensive resources to ensure a quality educational environment for female students in Sylhet.
+  </p>
+
+  <div class="faculty-section">
+    <h2 class="faculty-title">Faculty of Arts & Humanities</h2>
+    <div class="dept-grid">
+       <div class="dept-card">
+        <div class="dept-header">
+          <div class="dept-icon">Ba</div>
+          <h3>Department of Bangla</h3>
+        </div>
+        <div class="dept-body">
+          <ul class="dept-info">
+            <li><strong>Programs:</strong> B.A. (Honors) & General</li>
+            <li><strong>Faculty Teachers:</strong> 7</li>
+            <li><strong>Activities:</strong> Sahitya Parishad</li>
+          </ul>
+          <a href="#" class="btn-view">View Details</a>
+        </div>
+      </div>
+
+      <div class="dept-card">
+        <div class="dept-header">
+          <div class="dept-icon">En</div>
+          <h3>Department of English</h3>
+        </div>
+        <div class="dept-body">
+          <ul class="dept-info">
+            <li><strong>Programs:</strong> B.A. (Honors) & General</li>
+            <li><strong>Faculty Teachers:</strong> 6</li>
+            <li><strong>Activities:</strong> English Language Club</li>
+          </ul>
+          <a href="#" class="btn-view">View Details</a>
+        </div>
+      </div>
+
+      <div class="dept-card">
+        <div class="dept-header">
+          <div class="dept-icon">Ih</div>
+          <h3>Department of Islamic History</h3>
+        </div>
+        <div class="dept-body">
+          <ul class="dept-info">
+            <li><strong>Programs:</strong> B.A. (Honors) & General</li>
+            <li><strong>Faculty Teachers:</strong> 5</li>
+            <li><strong>Facilities:</strong> Specialized Seminar Library</li>
+          </ul>
+          <a href="#" class="btn-view">View Details</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="faculty-section">
+    <h2 class="faculty-title">Faculty of Business Studies</h2>
+    <div class="dept-grid">
+      
+      <div class="dept-card">
+        <div class="dept-header">
+          <div class="dept-icon">Mg</div>
+          <h3>Department of Management</h3>
+        </div>
+        <div class="dept-body">
+          <ul class="dept-info">
+            <li><strong>Programs:</strong> B.B.S. (Honors) & General</li>
+            <li><strong>Faculty Teachers:</strong> 5</li>
+            <li><strong>Activities:</strong> Business Case Studies</li>
+          </ul>
+          <a href="#" class="btn-view">View Details</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <h4>Moinuddin Adarsha Mahila College</h4>
+      <p>Moinuddin Adarsha Mahila College is a pioneer of women's education in the Sylhet region. Affiliated with the National University, this institution is firmly committed to providing quality higher education.</p>
+      <p>Address: Shamimabad, Bagbari, Sylhet<br>
+      Phone: +880-1700-000000<br>
+      Email: info@mamc.edu.bd</p>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="#">College Overview</a></li>
+        <li><a href="#">Academic Information</a></li>
+        <li><a href="#">Admission Details</a></li>
+        <li><a href="#">Notice Board</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Departments</h4>
+      <ul>
+        <li><a href="#">Physics</a></li>
+        <li><a href="#">Chemistry</a></li>
+        <li><a href="#">Mathematics</a></li>
+        <li><a href="#">Botany</a></li>
+        <li><a href="#">English</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Important Links</h4>
+      <ul>
+        <li><a href="#">National University</a></li>
+        <li><a href="#">Ministry of Education</a></li>
+        <li><a href="#">DSHE Bangladesh</a></li>
+        <li><a href="#">Bangladesh Government</a></li>
+		<li>Design & Developed by</li>
+		<li><a href="https://halima-it.vercel.app/" class="btn-view"><img src="halima.png" style="height:55px;weight:auto;"</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    &copy; 2025 Moinuddin Adarsha Mahila College, Shamimabad, Bagbari, Sylhet. All rights reserved.
+  </div>
+</footer>
+
+<script>
+  // Mobile menu dropdown logic
+  document.querySelectorAll('.dropdown > a').forEach(item => {
+    item.addEventListener('click', function(e) {
+      if(window.innerWidth <= 600) {
+        e.preventDefault();
+        this.nextElementSibling.style.display = 
+          this.nextElementSibling.style.display === 'block' ? 'none' : 'block';
+      }
+    });
+  });
+</script>
+</body>
+</html>

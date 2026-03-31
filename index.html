@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Moinuddin Adarsha Mahila College, Sylhet</title>
+<style>
+  :root {
+    --primary-dark: #315f86;      /* Deep Blue for topbar/footer */
+    --primary: #4682b4;           /* Steel Blue for headers/nav */
+    --primary-light: #87ceeb;     /* Sky Blue for highlights */
+    --primary-lighter: #e0f7fa;   /* Very light blue for backgrounds */
+    --white: #ffffff;
+    --text: #222222;
+    --text-muted: #555555;
+    --border: #b0e0e6;            /* Powder Blue for borders */
+  }
+.nav-links {
+  display: flex;
+  align-items: center;
+}
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Times New Roman', Times, serif;
+    background: #f4f9f9;
+    color: var(--text);
+  }
+
+  /* TOP BAR */
+  .topbar {
+    background: var(--primary-dark);
+    color: var(--white);
+    font-size: 14px;
+    padding: 8px 0;
+  }
+  .topbar .inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .topbar a { color: var(--white); text-decoration: none; margin: 0 10px; }
+  .topbar a:hover { color: var(--primary-lighter); }
+  .topbar .links { display: flex; gap: 6px; flex-wrap: wrap; }
+  .topbar .links a {
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 3px 12px;
+    border-radius: 4px;
+    font-size: 13px;
+  }
+  .topbar .links a:hover { background: var(--white); color: var(--primary-dark); }
+
+  /* HEADER */
+  header {
+    background: var(--white);
+    padding: 30px 0;
+    border-bottom: 2px solid var(--primary-light);
+  }
+  .header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+  .logo-circle {
+    width: 90px; height: 90px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    border: 3px solid var(--primary);
+  }
+  .college-title h1 {
+    font-size: 32px;
+    font-weight: bold;
+    color: var(--primary-dark);
+    margin-bottom: 5px;
+  }
+  .college-title .address {
+    font-size: 15px;
+    color: var(--text-muted);
+  }
+  .college-title .estd {
+    display: inline-block;
+    background: var(--primary-light);
+    color: var(--white);
+    font-size: 13px;
+    font-weight: bold;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-top: 10px;
+    letter-spacing: 0.5px;
+  }
+
+  /* NAV */
+  nav {
+    background: var(--primary);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  }
+  .nav-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+  }
+  .nav-inner a {
+    color: var(--white);
+    text-decoration: none;
+    padding: 16px 20px;
+    font-size: 16px;
+    display: inline-block;
+    position: relative;
+    transition: background 0.2s;
+  }
+  .nav-inner a:hover, .nav-inner a.active {
+    background: var(--primary-dark);
+  }
+  .dropdown { position: relative; }
+  .dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%; left: 0;
+    background: var(--white);
+    min-width: 200px;
+    border-top: 3px solid var(--primary-dark);
+    z-index: 999;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  }
+  .dropdown:hover .dropdown-menu { display: block; }
+  .dropdown-menu a {
+    display: block;
+    padding: 12px 18px;
+    border-bottom: 1px solid var(--primary-lighter);
+    font-size: 15px;
+    color: var(--text);
+  }
+  .dropdown-menu a:hover { background: var(--primary-lighter); color: var(--primary-dark); padding-left: 24px; }
+
+  /* HAMBURGER */
+  .hamburger { display: none; background: none; border: none; color: white; font-size: 28px; cursor: pointer; padding: 12px; margin-left: auto; }
+
+  /* HERO SLIDER */
+  .hero {
+    position: relative;
+    height: 480px;
+    overflow: hidden;
+    background: var(--primary-dark);
+  }
+  .slide {
+    position: absolute;
+    width: 100%; height: 100%;
+    opacity: 0;
+    transition: opacity 1s ease;
+    display: flex; align-items: center; justify-content: center;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+  .slide::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(49, 95, 134, 0.5);
+    z-index: 0;
+  }
+  .slide.active { opacity: 1; }
+  .slide-content {
+    position: relative; z-index: 1;
+    text-align: center; color: white;
+    padding: 20px;
+    max-width: 800px;
+  }
+  .slide-content h2 {
+    font-size: 42px;
+    font-weight: bold;
+    margin-bottom: 16px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+  }
+  .slide-content p {
+    font-size: 20px;
+    color: var(--primary-lighter);
+    margin-bottom: 24px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+  }
+  .btn-action {
+    background: var(--white);
+    color: var(--primary-dark);
+    padding: 12px 32px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 16px;
+    display: inline-block;
+    transition: all 0.2s;
+    border: 2px solid var(--white);
+  }
+  .btn-action:hover { background: transparent; color: var(--white); }
+  .slide-dots {
+    position: absolute;
+    bottom: 20px; left: 50%;
+    transform: translateX(-50%);
+    display: flex; gap: 8px;
+    z-index: 5;
+  }
+  .dot {
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.4);
+    cursor: pointer; border: none;
+    transition: background 0.3s;
+  }
+  .dot.active { background: var(--white); }
+  .slide-svg {
+    position: absolute; width: 100%; height: 100%;
+    opacity: 0.15;
+  }
+
+  /* MARQUEE */
+  .notice-bar {
+    background: var(--primary-lighter);
+    color: var(--text);
+    padding: 10px 0;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+  }
+  .notice-label {
+    background: var(--primary);
+    color: var(--white);
+    font-weight: bold;
+    font-size: 15px;
+    padding: 4px 16px;
+    margin-left: 20px;
+    border-radius: 4px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .marquee-wrap { overflow: hidden; flex: 1; margin-left: 15px; }
+  .marquee-track {
+    display: flex;
+    white-space: nowrap;
+    animation: marquee 35s linear infinite;
+  }
+  .marquee-track span {
+    font-size: 15px;
+    padding: 0 30px;
+    border-right: 2px solid var(--primary);
+  }
+  .marquee-track span:last-child { border-right: none; }
+  @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+  /* MAIN LAYOUT */
+  .main-wrap {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 30px;
+  }
+
+  /* SECTION TITLES */
+  .section-title {
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--primary-dark);
+    border-left: 5px solid var(--primary-light);
+    padding-left: 15px;
+    margin-bottom: 25px;
+  }
+
+  /* CARDS GRID */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 40px;
+  }
+  .card {
+    background: var(--white);
+    border-radius: 6px;
+    padding: 25px 20px;
+    text-align: center;
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--primary-light);
+    transition: all 0.25s;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+  }
+  .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(70,130,180,0.15);
+    border-top-color: var(--primary);
+  }
+  .card h3 {
+    font-size: 18px;
+    color: var(--primary-dark);
+    font-weight: bold;
+    margin-bottom: 8px;
+  }
+  .card p { font-size: 15px; color: var(--text-muted); line-height: 1.5; }
+
+  /* STATS */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-bottom: 40px;
+  }
+  .stat-box {
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    color: white;
+    padding: 25px 15px;
+    border-radius: 6px;
+    text-align: center;
+  }
+  .stat-box .num {
+    font-size: 40px;
+    font-weight: bold;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .stat-box .lbl { font-size: 16px; font-weight: bold; letter-spacing: 0.5px; }
+
+  /* ABOUT SECTION */
+  .about-section {
+    background: var(--white);
+    border-radius: 6px;
+    padding: 30px;
+    border: 1px solid var(--border);
+    margin-bottom: 40px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+  }
+  .about-section p {
+    font-size: 17px;
+    line-height: 1.8;
+    color: var(--text);
+    margin-bottom: 15px;
+    text-align: justify;
+  }
+
+  /* DEPARTMENTS */
+  .dept-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-bottom: 40px;
+  }
+  .dept-item {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 20px;
+    text-align: center;
+    transition: all 0.2s;
+    cursor: pointer;
+    text-decoration: none;
+    color: var(--text);
+  }
+  .dept-item:hover {
+    border-color: var(--primary);
+    background: var(--primary-lighter);
+    transform: translateY(-2px);
+  }
+  .dept-item h4 { font-size: 18px; font-weight: bold; color: var(--primary-dark); }
+  .dept-item p { font-size: 14px; color: var(--text-muted); margin-top: 5px; }
+
+  /* SIDEBAR */
+  .sidebar { display: flex; flex-direction: column; gap: 25px; }
+
+  .widget {
+    background: var(--white);
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+  }
+  .widget-header {
+    background: var(--primary);
+    color: var(--white);
+    padding: 15px 20px;
+    font-size: 18px;
+    font-weight: bold;
+    text-align: center;
+    letter-spacing: 0.5px;
+  }
+  .widget-body { padding: 20px; }
+
+  /* NOTICE LIST */
+  .notice-list { list-style: none; }
+  .notice-list li {
+    border-bottom: 1px dashed var(--border);
+    padding: 12px 0;
+  }
+  .notice-list li:last-child { border-bottom: none; }
+  .notice-badge {
+    display: inline-block;
+    background: var(--primary-light);
+    color: var(--white);
+    font-size: 12px;
+    font-weight: bold;
+    padding: 2px 8px;
+    border-radius: 3px;
+    margin-bottom: 5px;
+  }
+  .notice-list a { display: block; font-size: 15px; color: var(--text); text-decoration: none; line-height: 1.4; font-weight: bold; }
+  .notice-list a:hover { color: var(--primary); text-decoration: underline; }
+  .notice-date { font-size: 13px; color: var(--text-muted); margin-top: 5px; }
+
+  /* EVENTS */
+  .event-item {
+    display: flex;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px dashed var(--border);
+    align-items: center;
+  }
+  .event-item:last-child { border-bottom: none; }
+  .event-date-box {
+    background: var(--primary-lighter);
+    border: 2px solid var(--primary-light);
+    color: var(--primary-dark);
+    width: 60px;
+    height: 60px;
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .event-date-box .day { font-size: 22px; font-weight: bold; line-height: 1; }
+  .event-date-box .mon { font-size: 13px; text-transform: uppercase; font-weight: bold; margin-top: 2px; }
+  .event-info h4 { font-size: 16px; font-weight: bold; color: var(--primary-dark); line-height: 1.3; }
+  .event-info p { font-size: 14px; color: var(--text-muted); margin-top: 5px; }
+
+  /* PRINCIPAL */
+  .principal-box { text-align: center; }
+  .principal-img {
+    width: 100px; height: 100px;
+    border-radius: 50%;
+    background: var(--primary-lighter);
+    margin: 0 auto 15px;
+    border: 3px solid var(--primary-light);
+  }
+  .principal-box h3 { font-size: 18px; font-weight: bold; color: var(--primary-dark); }
+  .principal-box .role { font-size: 15px; color: var(--primary); font-weight: bold; margin-top: 5px; }
+  .principal-box p { font-size: 15px; color: var(--text-muted); margin-top: 15px; line-height: 1.6; font-style: italic; }
+
+  /* CONTACT WIDGET */
+  .contact-item { margin-bottom: 12px; font-size: 15px; line-height: 1.5; }
+  .contact-item strong { color: var(--primary-dark); display: block; }
+
+  /* GALLERY SECTION */
+  .gallery-section {
+    max-width: 1200px;
+    margin: 0 auto 50px;
+    padding: 0 20px;
+  }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+  }
+  .gallery-item {
+    border-radius: 6px;
+    overflow: hidden;
+    aspect-ratio: 4/3;
+    position: relative;
+    cursor: pointer;
+    background: var(--primary-light);
+    border: 1px solid var(--border);
+  }
+  .gallery-item svg { width: 100%; height: 100%; }
+  .gallery-item::after {
+    content: 'View';
+    position: absolute;
+    inset: 0;
+    background: rgba(49, 95, 134, 0.8);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    color: white;
+    font-weight: bold;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .gallery-item:hover::after { opacity: 1; }
+
+  /* FOOTER */
+  footer {
+    background: var(--primary-dark);
+    color: var(--primary-lighter);
+    padding-top: 60px;
+  }
+  .footer-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px 40px;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 40px;
+  }
+  .footer-col h4 {
+    color: var(--white);
+    font-size: 20px;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+  }
+  .footer-col p { font-size: 15px; line-height: 1.8; margin-bottom: 15px; }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 10px; }
+  .footer-col ul li a {
+    color: var(--primary-lighter);
+    text-decoration: none;
+    font-size: 15px;
+    transition: color 0.2s;
+  }
+  .footer-col ul li a:hover { color: var(--white); text-decoration: underline; }
+  .footer-bottom {
+    background: #254b6b;
+    text-align: center;
+    padding: 20px;
+    font-size: 14px;
+    color: var(--primary-lighter);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .main-wrap { grid-template-columns: 1fr; }
+    .cards-grid { grid-template-columns: repeat(2, 1fr); }
+    .stats-row { grid-template-columns: repeat(2, 1fr); }
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .slide-content h2 { font-size: 32px; }
+    .college-title h1 { font-size: 26px; }
+    .logo-circle { width: 70px; height: 70px; font-size: 20px; }
+  }
+  @media (max-width: 600px) {
+    .cards-grid { grid-template-columns: 1fr; }
+    .dept-list { grid-template-columns: 1fr; }
+    .stats-row { grid-template-columns: repeat(2, 1fr); }
+    .footer-grid { grid-template-columns: 1fr; }
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    .hero { height: 360px; }
+    .slide-content h2 { font-size: 24px; }
+    .slide-content p { font-size: 16px; }
+    .hamburger { display: block; }
+    .nav-links { display: none; flex-direction: column; width: 100%; }
+    .nav-links.open { display: flex; }
+    .nav-inner { flex-wrap: wrap; padding: 0; }
+    .nav-inner > a, .dropdown > a { padding: 15px 20px; width: 100%; border-bottom: 1px solid var(--primary-dark); }
+    .dropdown-menu { 
+      position: static; 
+      box-shadow: none; 
+      border-top: none; 
+      background: var(--primary-dark); 
+    }
+    .dropdown-menu a { color: var(--white); border-bottom: 1px solid rgba(255,255,255,0.1); padding-left: 30px; }
+    .dropdown-menu a:hover { background: rgba(255,255,255,0.1); color: var(--white); padding-left: 35px; }
+    .topbar { text-align: center; }
+    .topbar .inner { justify-content: center; }
+    .topbar .links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="inner">
+    <div>Phone: +880-1700-000000 | Email: info@mamc.edu.bd</div>
+    <div class="links">
+      <a href="#">Notice Board</a>
+      <a href="#">Admission Info</a>
+      <a href="#">Results</a>
+      <a href="hsc_result_system.html">Admin Login</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </div>
+</div>
+
+<header>
+  <div class="header-inner">
+    <div class="logo-circle"><img src="logo.jpeg" style="circle:50%; height:100px; weight:auto;"></div>
+    <div class="college-title">
+      <h1 style="color:#00008B;">Moinuddin Adarsha Mahila College</h1>
+      <div class="address" style="color:#000;">Shamimabad, Bagbari, Sylhet</div>
+      <span class="estd" style="color:#00008B;">Established in 1980 | EIIN:130451</span>
+    </div>
+  </div>
+</header>
+
+<nav>
+  <div class="nav-inner">
+    <div class="nav-links" id="navLinks">
+      <a href="index.html" class="active">Home</a>
+      <div class="dropdown">
+        <a href="#">Academic</a>
+        <div class="dropdown-menu">
+          <a href="about.html">Departments</a>
+          <a href="#">Academic Calendar</a>
+          <a href="#">Syllabus</a>
+          <a href="#">Library</a>
+          <a href="#">Exam Controller</a>
+        </div>
+      </div>
+      <div class="dropdown">
+        <a href="#">Administration</a>
+        <div class="dropdown-menu">
+          <a href="governing-body.html">Governing Body</a>
+          <a href="governing-body.html">Principal's Office</a>
+          <a href="governing-body.html">Vice Principal's Office</a>
+          <a href="#">Registrar Office</a>
+        </div>
+      </div>
+      <div class="dropdown">
+        <a href="#">Admission</a>
+        <div class="dropdown-menu">
+          <a href="admission.html">Admission Rules</a>
+          <a href="#">Tuition Fees</a>
+          <a href="#">Scholarship Info</a>
+          <a href="#">Online Apply</a>
+        </div>
+      </div>
+      <div class="dropdown">
+        <a href="#">Facilities</a>
+        <div class="dropdown-menu">
+          <a href="#">Computer Lab</a>
+          <a href="#">Science Lab</a>
+          <a href="#">Library</a>
+          <a href="#">Hostel</a>
+          <a href="#">Mosque</a>
+        </div>
+      </div>
+      <a href="gallery.html">Gallery</a>
+      <a href="notice.html">Notice</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <button class="hamburger" onclick="document.getElementById('navLinks').classList.toggle('open')">☰</button>
+  </div>
+</nav>
+
+<div class="hero" id="heroSlider">
+  <!-- Slides will be generated by JavaScript from slideConfig -->
+  <div class="slide-dots" id="dotsContainer"></div>
+</div>
+
+<div class="notice-bar">
+  <div class="notice-label">Notice Updates</div>
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <span>Admission circular for undergraduate (honors) 2024-25 has been published.</span>
+      <span>Annual sports competition will be held on April 15.</span>
+      <span>All students are requested to submit their national ID cards to the administrative office.</span>
+      <span>Scholarship exam results published, please collect from the registrar office.</span>
+      <span>Admission circular for undergraduate (honors) 2024-25 has been published.</span>
+      <span>Annual sports competition will be held on April 15.</span>
+      <span>All students are requested to submit their national ID cards to the administrative office.</span>
+    </div>
+  </div>
+</div>
+
+<div class="main-wrap">
+  <div class="main-col">
+
+    <div class="stats-row">
+      <div class="stat-box">
+        <div class="num">20+</div>
+        <div class="lbl">Years Experience</div>
+      </div>
+      <div class="stat-box">
+        <div class="num">3000+</div>
+        <div class="lbl">Total Students</div>
+      </div>
+      <div class="stat-box">
+        <div class="num">50+</div>
+        <div class="lbl">Skilled Faculty</div>
+      </div>
+      <div class="stat-box">
+        <div class="num">8</div>
+        <div class="lbl">Departments</div>
+      </div>
+    </div>
+
+    <div class="section-title">Quick Information</div>
+    <div class="cards-grid">
+      <div class="card">
+        <h3>Notice Board</h3>
+        <p>View the latest notices and official circulars</p>
+      </div>
+      <div class="card">
+        <h3>Admission Info</h3>
+        <p>Admission rules and detailed application process</p>
+      </div>
+      <div class="card">
+        <h3>Exam Schedule</h3>
+        <p>Check out the upcoming examination schedules</p>
+      </div>
+      <div class="card">
+        <h3>Syllabus</h3>
+        <p>Download subject-wise academic curriculum</p>
+      </div>
+      <div class="card">
+        <h3>Results</h3>
+        <p>Check the latest examination results online</p>
+      </div>
+      <div class="card">
+        <h3>Online Services</h3>
+        <p>Apply for academic certificates and testimonials</p>
+      </div>
+    </div>
+
+    <div class="section-title">College Overview</div>
+    <div class="about-section">
+      <p>Moinuddin Adarsha Mahila College is a prominent women's educational institution located in Shamimabad, Bagbari, Sylhet. Operated under the National University of Bangladesh, this college is working tirelessly to provide higher education opportunities for women in a safe and supportive environment.</p>
+      <p>The college offers undergraduate and postgraduate teaching in humanities, science, and business studies. With an experienced faculty, a well-equipped library, a modern computer lab, and practical science laboratories, it stands as a complete and modern educational institution.</p>
+      <p>Its primary goal is to provide quality modern educational opportunities along with building strong moral character and ethical values. The continuous contribution of this college to the development and empowerment of women in the Sylhet region is truly incomparable.</p>
+    </div>
+
+    <div class="section-title">Academic Departments</div>
+    <div class="dept-list">
+      <a href="#" class="dept-item">
+        <h4>Physics Department</h4>
+        <p>B.Sc. (Honors) & General</p>
+      </a>
+      <a href="#" class="dept-item">
+        <h4>Chemistry Department</h4>
+        <p>B.Sc. (Honors) & General</p>
+      </a>
+      <a href="#" class="dept-item">
+        <h4>Mathematics Department</h4>
+        <p>B.Sc. (Honors) & General</p>
+      </a>
+      <a href="#" class="dept-item">
+        <h4>Botany Department</h4>
+        <p>B.Sc. (Honors) & General</p>
+      </a>
+      <a href="#" class="dept-item">
+        <h4>Bangla Department</h4>
+        <p>B.A. (Honors) & General</p>
+      </a>
+      <a href="#" class="dept-item">
+        <h4>English Department</h4>
+        <p>B.A. (Honors) & General</p>
+      </a>
+      <a href="#" class="dept-item">
+        <h4>Management Department</h4>
+        <p>B.B.S. (Honors) & General</p>
+      </a>
+      <a href="#" class="dept-item">
+        <h4>Islamic History Department</h4>
+        <p>B.A. (Honors) & General</p>
+      </a>
+    </div>
+
+  </div>
+
+  <div class="sidebar">
+
+    <div class="widget">
+      <div class="widget-header">Principal's Message</div>
+      <div class="widget-body principal-box">
+        <div class="principal-img"></div>
+        <h3>Professor [Name]</h3>
+        <div class="role">Principal, MAMC</div>
+        <p>"Education is the backbone of a nation. Our college is firmly committed to enlightening the women of Sylhet with the powerful light of education and knowledge."</p>
+      </div>
+    </div>
+
+    <div class="widget">
+      <div class="widget-header">Latest Notices</div>
+      <div class="widget-body">
+        <ul class="notice-list">
+          <li>
+            <span class="notice-badge">New</span>
+            <a href="#">Admission circular for the 2024-25 academic year</a>
+            <div class="notice-date">25 March, 2025</div>
+          </li>
+          <li>
+            <span class="notice-badge">Urgent</span>
+            <a href="#">Last date for tuition fee submission extended</a>
+            <div class="notice-date">20 March, 2025</div>
+          </li>
+          <li>
+            <span class="notice-badge">Exam</span>
+            <a href="#">Model test exam schedule published</a>
+            <div class="notice-date">15 March, 2025</div>
+          </li>
+          <li>
+            <span class="notice-badge">Scholarship</span>
+            <a href="#">Merit scholarship application has started</a>
+            <div class="notice-date">10 March, 2025</div>
+          </li>
+          <li>
+            <span class="notice-badge">General</span>
+            <a href="#">Change of college post-vacation opening date</a>
+            <div class="notice-date">05 March, 2025</div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="widget">
+      <div class="widget-header">Upcoming Events</div>
+      <div class="widget-body">
+        <div class="event-item">
+          <div class="event-date-box">
+            <span class="day">15</span>
+            <span class="mon">Apr</span>
+          </div>
+          <div class="event-info">
+            <h4>Annual Sports Competition</h4>
+            <p>College Ground, 9:00 AM</p>
+          </div>
+        </div>
+        <div class="event-item">
+          <div class="event-date-box">
+            <span class="day">21</span>
+            <span class="mon">Apr</span>
+          </div>
+          <div class="event-info">
+            <h4>Annual Prize Giving</h4>
+            <p>College Auditorium</p>
+          </div>
+        </div>
+        <div class="event-item">
+          <div class="event-date-box">
+            <span class="day">01</span>
+            <span class="mon">May</span>
+          </div>
+          <div class="event-info">
+            <h4>Science Fair 2025</h4>
+            <p>Main College Campus</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="widget">
+      <div class="widget-header">Contact Information</div>
+      <div class="widget-body">
+        <div class="contact-item">
+          <strong>Address:</strong>
+          Shamimabad, Bagbari, Sylhet
+        </div>
+        <div class="contact-item">
+          <strong>Phone:</strong>
+          +880-1700-000000
+        </div>
+        <div class="contact-item">
+          <strong>Email:</strong>
+          info@mamc.edu.bd
+        </div>
+        <div class="contact-item">
+          <strong>Office Hours:</strong>
+          Sun - Thu: 8:00 AM – 4:00 PM
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="gallery-section">
+  <div class="section-title">Photo Gallery</div>
+  <div class="gallery-grid">
+    <div class="gallery-item">
+      
+        <img src="building1.jpg" style="300" height="225" fill="#87ceeb">
+        <text x="150" y="115" text-anchor="middle" fill="#315f86" font-size="18" font-family="Times New Roman, serif" font-weight="bold">College Building</text>
+     
+    </div>
+   <div class="gallery-item">
+      
+        <img src="scouting.jpg" style="300" height="225" fill="#87ceeb">
+        <text x="150" y="115" text-anchor="middle" fill="#315f86" font-size="18" font-family="Times New Roman, serif" font-weight="bold">College Building</text>
+     
+    </div>
+    <div class="gallery-item">
+      
+        <img src="provat_feri.jpg" style="300" height="225" fill="#87ceeb">
+        <text x="150" y="115" text-anchor="middle" fill="#315f86" font-size="18" font-family="Times New Roman, serif" font-weight="bold">College Building</text>
+     
+    </div>
+    <div class="gallery-item">
+      
+        <img src="prize.jpg" style="300" height="225" fill="#87ceeb">
+        <text x="150" y="115" text-anchor="middle" fill="#315f86" font-size="18" font-family="Times New Roman, serif" font-weight="bold">College Building</text>
+     
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <h4>Moinuddin Adarsha Mahila College</h4>
+      <p>Moinuddin Adarsha Mahila College is a pioneer of women's education in the Sylhet region. Affiliated with the National University, this institution is firmly committed to providing quality higher education.</p>
+      <p>Address: Shamimabad, Bagbari, Sylhet<br>
+      Phone: +880-1700-000000<br>
+      Email: info@mamc.edu.bd</p>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">College Overview</a></li>
+        <li><a href="#">Academic Information</a></li>
+        <li><a href="#">Admission Details</a></li>
+        <li><a href="#">Notice Board</a></li>
+        <li><a href="#">Photo Gallery</a></li>
+        <li><a href="#">Contact Us</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Departments</h4>
+      <ul>
+        <li><a href="#">Physics</a></li>
+        <li><a href="#">Chemistry</a></li>
+        <li><a href="#">Mathematics</a></li>
+        <li><a href="#">Botany</a></li>
+        <li><a href="#">English</a></li>
+        <li><a href="#">Management</a></li>
+        <li><a href="#">Islamic History</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Important Links</h4>
+      <ul>
+        <li><a href="#">National University</a></li>
+        <li><a href="#">Ministry of Education</a></li>
+        <li><a href="#">DSHE Bangladesh</a></li>
+        <li><a href="#">Bangladesh Government</a></li>
+        <li><a href="#">Examination Results</a></li>
+        <li>Design & Developed by</li>
+		<li><a href="https://halima-it.vercel.app/" class="btn-view"><img src="halima.png" style="height:55px;weight:auto;"</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    &copy; 2025 Moinuddin Adarsha Mahila College, Shamimabad, Bagbari, Sylhet. All rights reserved.
+  </div>
+</footer>
+
+<script>
+  // ============================================
+  // HERO SLIDER CONFIGURATION
+  // ============================================
+  // Add, remove, or modify slides here easily!
+  const slideConfig = [
+    {
+      id: 's1',
+      image: 'campus.jpg',
+      title: 'State-of-the-Art Campus',
+      description: 'Explore our modern educational facilities',
+      buttonText: 'Tour Campus',
+      buttonLink: 'gallery.html'
+    },
+    {
+      id: 's2',
+      image: 'scouting.jpg',
+      title: 'Advanced Education, Bright Future',
+      description: 'Affiliated with National University — Quality education at undergraduate and postgraduate levels',
+      buttonText: 'View Departments',
+      buttonLink: 'about.html'
+    },
+    {
+      id: 's3',
+      image: 'building1.jpg',
+      title: 'Your Partner on the Path to Success',
+      description: 'Grow with skilled faculty, modern library, and a rich learning environment',
+      buttonText: 'Learn More',
+      buttonLink: '#'
+    }
+  ];
+
+  // Initialize slider
+  function initSlider() {
+    const heroSlider = document.getElementById('heroSlider');
+    const dotsContainer = document.getElementById('dotsContainer');
+    
+    // Create slides
+    slideConfig.forEach((slide, index) => {
+      const slideEl = document.createElement('div');
+      slideEl.className = 'slide' + (index === 0 ? ' active' : '');
+      slideEl.id = slide.id;
+      
+      // Add background image if provided
+      if (slide.image) {
+        slideEl.style.backgroundImage = `url('${slide.image}')`;
+      }
+      
+      // Create slide content
+      slideEl.innerHTML = `
+        <div class="slide-content">
+          <h2>${slide.title}</h2>
+          <p>${slide.description}</p>
+          <a href="${slide.buttonLink}" class="btn-action">${slide.buttonText}</a>
+        </div>
+      `;
+      
+      heroSlider.insertBefore(slideEl, dotsContainer);
+    });
+    
+    // Create dots
+    slideConfig.forEach((slide, index) => {
+      const dot = document.createElement('button');
+      dot.className = 'dot' + (index === 0 ? ' active' : '');
+      dot.onclick = () => goSlide(index);
+      dotsContainer.appendChild(dot);
+    });
+  }
+
+  // Slider Logic
+  let cur = 0;
+  
+  function goSlide(n) {
+    const slides = document.querySelectorAll('.slide');
+    const dots = document.querySelectorAll('.dot');
+    
+    slides[cur].classList.remove('active');
+    dots[cur].classList.remove('active');
+    cur = n;
+    slides[cur].classList.add('active');
+    dots[cur].classList.add('active');
+  }
+
+  // Auto-rotate slides every 5 seconds
+  function startAutoSlide() {
+    setInterval(() => {
+      const slides = document.querySelectorAll('.slide');
+      goSlide((cur + 1) % slides.length);
+    }, 5000);
+  }
+
+  // Initialize on page load
+  document.addEventListener('DOMContentLoaded', () => {
+    initSlider();
+    startAutoSlide();
+  });
+</script>
+</body>
+</html>
